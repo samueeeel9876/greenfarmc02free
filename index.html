@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Farm CO2 Free | Sustentabilidade do Futuro</title>
+<style>
+/* Configurações Gerais / Reset */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+--primary: #2e7d32;
+--primary-light: #4caf50;
+--dark: #1b5e20;
+--light: #f4fbf7;
+--text: #2c3e50;
+--white: #ffffff;
+}
+
+body {
+background-color: var(--light);
+color: var(--text);
+line-height: 1.6;
+}
+
+/* Cabeçalho / Nav */
+header {
+background-color: var(--white);
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+}
+
+.nav-container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 24px;
+font-weight: bold;
+color: var(--primary);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.nav-links {
+display: flex;
+list-style: none;
+gap: 20px;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--text);
+font-weight: 500;
+transition: color 0.3s;
+}
+
+.nav-links a:hover {
+color: var(--primary);
+}
+
+/* Hero Section (Banner Principal) */
+.hero {
+background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: var(--white);
+padding: 0 20px;
+margin-top: 60px;
+}
+
+.hero-content h1 {
+font-size: 48px;
+margin-bottom: 20px;
+font-weight: 800;
+}
+
+.hero-content p {
+font-size: 20px;
+margin-bottom: 30px;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.btn {
+background-color: var(--primary-light);
+color: var(--white);
+padding: 12px 30px;
+text-decoration: none;
+font-weight: bold;
+border-radius: 25px;
+transition: background 0.3s, transform 0.2s;
+display: inline-block;
+}
+
+.btn:hover {
+background-color: var(--primary);
+transform: translateY(-2px);
+}
+
+/* Seções Gerais */
+section {
+padding: 80px 20px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.section-title {
+text-align: center;
+font-size: 36px;
+color: var(--dark);
+margin-bottom: 40px;
+position: relative;
+}
+
+.section-title::after {
+content: '';
+display: block;
+width: 60px;
+height: 4px;
+background-color: var(--primary-light);
+margin: 10px auto 0;
+border-radius: 2px;
+}
+
+/* Sobre Nós */
+.about-container {
+display: flex;
+align-items: center;
+gap: 50px;
+flex-wrap: wrap;
+}
+
+.about-text {
+flex: 1;
+min-width: 300px;
+}
+
+.about-text p {
+margin-bottom: 15px;
+font-size: 17px;
+}
+
+.about-img {
+flex: 1;
+min-width: 300px;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.about-img img {
+width: 100%;
+height: auto;
+display: block;
+}
+
+/* Metas Estratégicas */
+.metas-intro {
+text-align: center;
+max-width: 850px;
+margin: 0 auto 40px auto;
+font-size: 18px;
+}
+
+.grid-metas {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 25px;
+}
+
+.meta-card {
+background: var(--white);
+padding: 25px;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+border-left: 4px solid var(--primary);
+display: flex;
+align-items: flex-start;
+gap: 15px;
+transition: transform 0.3s;
+}
+
+.meta-card:hover {
+transform: translateX(6px);
+}
+
+.meta-icon {
+font-size: 28px;
+flex-shrink: 0;
+}
+
+.meta-card p {
+font-size: 15px;
+margin: 0;
+color: var(--text);
+line-height: 1.5;
+}
+
+/* Pilares / Serviços */
+.grid-services {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+}
+
+.card {
+background: var(--white);
+padding: 30px;
+border-radius: 10px;
+text-align: center;
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+border-top: 5px solid var(--primary-light);
+transition: transform 0.3s;
+}
+
+.card:hover {
+transform: translateY(-5px);
+}
+
+.card-icon {
+font-size: 40px;
+margin-bottom: 15px;
+}
+
+.card h3 {
+margin-bottom: 15px;
+color: var(--dark);
+}
+
+/* Contato */
+.contact-container {
+max-width: 600px;
+margin: 0 auto;
+background: var(--white);
+padding: 40px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-group {
+margin-bottom: 20px;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 5px;
+font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #ddd;
+border-radius: 8px;
+outline: none;
+font-size: 16px;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+border-color: var(--primary);
+}
+
+.btn-submit {
+width: 100%;
+border: none;
+cursor: pointer;
+background-color: var(--primary-light);
+color: var(--white);
+padding: 12px;
+border-radius: 8px;
+font-weight: bold;
+transition: background 0.3s;
+}
+
+.btn-submit:hover {
+background-color: var(--primary);
+}
+
+/* Rodapé */
+footer {
+background-color: var(--dark);
+color: var(--white);
+text-align: center;
+padding: 30px 20px;
+margin-top: 50px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+.nav-links {
+display: none;
+}
+.hero-content h1 {
+font-size: 32px;
+}
+.hero-content p {
+font-size: 16px;
+}
+.about-container {
+gap: 30px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav-container">
+<div class="logo">
+🌱 Green Farm <span style="font-size: 14px; background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; margin-left: 5px;">CO₂ FREE</span>
+</div>
+<nav>
+<ul class="nav-links">
+<li><a href="#inicio">Início</a></li>
+<li><a href="#sobre">Quem Somos</a></li>
+<li><a href="#metas">Metas</a></li>
+<li><a href="#pilares">Pilares</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section id="inicio" class="hero">
+<div class="hero-content">
+<h1>Fazenda Sustentável & Carbono Zero</h1>
+<p>Unimos tecnologia agrícola de ponta com preservação ambiental absoluta. Produzir alimentos protegendo o futuro do planeta é o nosso compromisso.</p>
+<a href="#contato" class="btn">Neutralize Conosco</a>
+</div>
+</section>
+
+<section id="sobre">
+<h2 class="section-title">Quem Somos</h2>
+<div class="about-container">
+<div class="about-text">
+<p>A <strong>Green Farm CO2 Free</strong> nasceu com o propósito de redefinir a relação entre a agropecuária e o meio ambiente. Localizada em uma área de preservação estratégica, operamos um ecossistema autossustentável.</p>
+<p>Nossas atividades agrícolas são rigorosamente monitoradas e auditadas para garantir que cada etapa do processo mitigue emissões, gerando créditos de carbono reais e promovendo a biodiversidade local.</p>
+<p>Mais do que uma fazenda, somos um hub de soluções ecológicas para empresas que buscam a conformidade com as metas ESG e a neutralização de sua pegada ecológica.</p>
+</div>
+<div class="about-img">
+<img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=600&q=80" alt="Plantação Sustentável">
+</div>
+</div>
+</section>
+
+<section id="metas">
+<h2 class="section-title">Metas Estratégicas</h2>
+<div class="metas-intro">
+<p>A <strong>Green Farm CO2 Free</strong> tem como objetivo se tornar referência global em serviços ecossistêmicos e sustentabilidade, alinhando preservação, regeneração da biodiversidade e ações climáticas.</p>
+</div>
+<div class="grid-metas">
+<div class="meta-card">
+<div class="meta-icon">🎯</div>
+<div>
+<p>Ajudar empresas a cumprir a <strong>Agenda 2030 da ONU</strong> por meio da neutralização de emissões de carbono.</p>
+</div>
+</div>
+<div class="meta-card">
+<div class="meta-icon">🗺️</div>
+<div>
+<p>Proteger uma área de <strong>46,5 milhões de m²</strong> no Mato Grosso do Sul, entre Mata Atlântica, Cerrado e Pantanal.</p>
+</div>
+</div>
+<div class="meta-card">
+<div class="meta-icon">🐾</div>
+<div>
+<p>Reabilitar espécies silvestres no seu criadouro licenciado pelo <strong>IBAMA</strong> e devolvê-las à natureza.</p>
+</div>
+</div>
+<div class="meta-card">
+<div class="meta-icon">🌱</div>
+<div>
+<p>Promover <strong>educação ambiental</strong>, capacitação de comunidades e eventos que unam tecnologia e sustentabilidade no agronegócio.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pilares" style="background-color: #fcfdfd;">
+<h2 class="section-title">Nossos Pilares</h2>
+<div class="grid-services">
+<div class="card">
+<div class="card-icon">📉</div>
+<h3>CO₂ Neutro</h3>
+<p>Inventário completo de emissões e projetos de reflorestamento nativo que absorvem toneladas de gases estufa anualmente.</p>
+</div>
+<div class="card">
+<div class="card-icon">☀️</div>
+<h3>Energia Autossuficiente</h3>
+<p>Operamos 100% com fontes de energia limpa, utilizando matrizes solar e biomassa em todos os nossos processos.</p>
+</div>
+<div class="card">
+<div class="card-icon">💧</div>
+<h3>Manejo Hídrico Inteligente</h3>
+<p>Sistemas automatizados de irrigação por gotejamento e captação de água da chuva para desperdício zero.</p>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<h2 class="section-title">Fale Conosco</h2>
+<div class="contact-container">
+<form action="#" method="POST" onsubmit="alert('Obrigado pelo contato! Esta é uma demonstração.'); return false;">
+<div class="form-group">
+<label for="nome">Nome / Empresa</label>
+<input type="text" id="nome" required placeholder="Digite seu nome ou da sua empresa">
+</div>
+<div class="form-group">
+<label for="email">E-mail</label>
+<input type="email" id="email" required placeholder="seu@email.com">
+</div>
+<div class="form-group">
+<label for="mensagem">Como podemos ajudar?</label>
+<textarea id="mensagem" rows="5" required placeholder="Gostaria de saber mais sobre neutralização de carbono..."></textarea>
+</div>
+<button type="submit" class="btn btn-submit">Enviar Mensagem</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2026 Green Farm CO2 Free. Todos os direitos reservados.</p>
+<p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">Feito com foco no futuro e no meio ambiente.</p>
+</footer>
+
+</body>
+</html>
+
